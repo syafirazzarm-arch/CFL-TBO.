@@ -1,0 +1,1997 @@
+<!-- ... existing code ... -->
+    <title>Context-Free Grammar & Pemanfaatan Pengetahuan — Syafira Azza Ramadhani (D121251019)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            forest: '#047857',
+                            emerald: '#059669',
+                            terracotta: '#C2410C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAF9;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar Light */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ECFDF5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A7F3D0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+        /* Clean Academic Elevation */
+        .academic-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+        }
+        .academic-card:hover {
+            border-color: #A7F3D0;
+        }
+        .emerald-shadow {
+            box-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.12);
+        }
+        /* Stack Item Animation */
+        @keyframes stackPush {
+            0% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-stack-push {
+            animation: stackPush 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tree-node {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-700 selection:text-white">
+
+    <!-- ========================================================= -->
+    <!-- STICKY TOP HEADER & STUDENT IDENTITY BAR                  -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Row: Brand Mark + Student Identity -->
+            <div class="h-16 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-700 flex items-center justify-center text-white shrink-0 shadow-md shadow-emerald-700/20">
+                        <i data-lucide="git-branch" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base block leading-tight">
+                            CFG & Pemanfaatan Pengetahuan
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Student Identity Badge in Header -->
+                <div class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-1.5">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="text-left leading-tight">
+                        <div class="text-xs sm:text-sm font-bold text-slate-900">Syafira Azza Ramadhani</div>
+                        <div class="text-[11px] font-mono font-semibold text-emerald-700">NIM: D121251019</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual Main Navigation Tabs (Dua Judul Materi Utama di Atas) -->
+            <div class="py-2.5 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
+                    <button onclick="switchMainTopic(1)" id="main-tab-1" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition text-left">
+                        <span class="flex items-center gap-2 truncate">
+                            <span class="px-1.5 py-0.5 rounded bg-white/20 font-mono text-[11px]">BAGIAN 1</span>
+                            <span class="truncate">Context-Free Grammar & Language (CFG/CFL)</span>
+                        </span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 opacity-80"></i>
+                    </button>
+
+                    <button onclick="switchMainTopic(2)" id="main-tab-2" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-800 border border-slate-200 font-bold text-xs sm:text-sm transition text-left">
+                        <span class="flex items-center gap-2 truncate">
+                            <span class="px-1.5 py-0.5 rounded bg-orange-600/15 text-orange-700 font-mono text-[11px]">BAGIAN 2</span>
+                            <span class="truncate">Pemanfaatan Pengetahuan</span>
+                        </span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 opacity-60"></i>
+                    </button>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-2 pl-2">
+                    <button onclick="showAllAndScroll('quiz-section')" class="px-3.5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                        <span>Kuis (5 Soal)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- HERO SECTION & DUAL TOPIC OVERVIEW CARDS                  -->
+    <!-- ========================================================= -->
+    <section class="relative bg-gradient-to-b from-emerald-50/80 via-white to-slate-50 pt-10 pb-14 border-b border-slate-200 overflow-hidden">
+        <!-- Subtle Geometric Grid Accent -->
+        <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-35 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+                        <span>Chomsky Type 2 & Aplikasi Komputasi</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-4">
+                        Context-Free Grammar & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-700 to-orange-600">Pemanfaatan Pengetahuan</span>
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Media pembelajaran dan presentasi interaktif yang membahas tata bahasa bebas konteks (<strong class="text-slate-900">CFG/CFL</strong>), mesin memori <strong class="text-slate-900">Pushdown Automata (PDA)</strong>, serta penerapan nyata dalam dunia komputasi.
+                    </p>
+                </div>
+
+                <!-- Prominent Student Identity Card in Hero -->
+                <div class="lg:col-span-4">
+                    <div class="academic-card rounded-2xl p-5 sm:p-6 border-emerald-200 bg-white/95 emerald-shadow">
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-bold">Identitas Penyaji</span>
+                            <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200 font-mono text-[11px] font-semibold">Aktif</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-medium">Nama Lengkap</div>
+                                <div class="text-base sm:text-lg font-extrabold text-slate-900">Syafira Azza Ramadhani</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-medium">Nomor Induk Mahasiswa (NIM)</div>
+                                <div class="text-sm sm:text-base font-mono font-bold text-emerald-700 bg-emerald-50 inline-block px-2.5 py-0.5 rounded-lg border border-emerald-200 mt-0.5">
+                                    D121251019
+                                </div>
+                            </div>
+                            <div class="pt-1 text-xs text-slate-500 flex items-center gap-1.5">
+                                <i data-lucide="layers" class="w-3.5 h-3.5 text-teal-700"></i>
+                                <span>2 Bagian Materi Utama & Simulasi Interaktif</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Two-Part Topic Selector Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10">
+                <div onclick="switchMainTopic(1)" id="hero-card-1" class="cursor-pointer rounded-2xl p-5 bg-white border-2 border-emerald-700 shadow-md transition flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-sm">
+                        1
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="font-extrabold text-slate-900 text-base sm:text-lg">Context-Free Grammar / Language</h2>
+                            <span class="text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">5 Sub-topik</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            <span class="font-semibold text-emerald-800">What</span> (Relasi Chomsky), <span class="font-semibold text-emerald-800">Why</span>, <span class="font-semibold text-emerald-800">How</span> (Derivasi & Parse Tree), <span class="font-semibold text-emerald-800">Mesin Logic</span> (PDA), dan <span class="font-semibold text-emerald-800">Examples</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <div onclick="switchMainTopic(2)" id="hero-card-2" class="cursor-pointer rounded-2xl p-5 bg-white border-2 border-slate-200 hover:border-orange-500 shadow-xs transition flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-orange-600 text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-sm">
+                        2
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="font-extrabold text-slate-900 text-base sm:text-lg">Pemanfaatan Pengetahuan</h2>
+                            <span class="text-[11px] font-mono font-semibold text-orange-700 bg-orange-50 px-2 py-0.5 rounded">5 Bidang + Demo</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Compiler & Interpreter (Demo Lexer-Parser), NLP Linguistik, Validasi JSON/XML/HTML, Regex Engine, dan Sirkuit Digital/Protokol FSM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT CONTAINER                                    -->
+    <!-- ========================================================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 1: CONTEXT-FREE GRAMMAR / LANGUAGE (CFG / CFL)     -->
+        <!-- ========================================================= -->
+        <div id="section-bagian-1" class="space-y-24 scroll-mt-32">
+
+            <!-- Sub-navigation strip for Bagian 1 -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+                <div class="flex items-center gap-2 px-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-700"></span>
+                    <span class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Navigasi Bagian 1 (CFG/CFL):</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                    <a href="#what-chomsky" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">1. What & Chomsky</a>
+                    <a href="#why-cfg" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">2. Why</a>
+                    <a href="#how-derivation" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">3. How (Parse Tree)</a>
+                    <a href="#pda-machine" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">4. Mesin Logic (PDA)</a>
+                    <a href="#examples" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">5. Examples</a>
+                </div>
+            </div>
+
+            <!-- 1.1 WHAT & RELASI DENGAN KLASIFIKASI CHOMSKY -->
+            <section id="what-chomsky" class="scroll-mt-32">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-emerald-700 font-mono text-xs font-bold uppercase tracking-widest block mb-1.5">Bagian 1.1 • Definisi & Taksonomi</span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">What: CFG/CFL & Klasifikasi Chomsky</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm max-w-md">
+                        Klik setiap tingkatan pada <strong class="text-slate-900">Hierarki Chomsky</strong> untuk membandingkan posisi CFG (Type 2) dengan kelas tata bahasa lainnya.
+                    </p>
+                </div>
+
+                <!-- Formal Definition 4-Tuple Card -->
+                <div class="academic-card rounded-2xl p-6 sm:p-8 mb-8 emerald-shadow">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-xs font-semibold">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                                <span>Definisi Formal 4-Tuple</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Apa itu Context-Free Grammar (CFG)?</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                <strong class="text-slate-900">Context-Free Grammar (CFG)</strong> adalah tata bahasa formal di mana setiap aturan produksi mengganti satu simbol variabel tunggal (non-terminal) dengan untaian simbol variabel maupun terminal, <em>tanpa bergantung pada konteks</em> simbol di kiri maupun kanannya. Himpunan seluruh string yang dapat diturunkan oleh sebuah CFG disebut <strong class="text-slate-900">Context-Free Language (CFL)</strong>.
+                            </p>
+                            <div class="p-4 rounded-xl bg-slate-900 text-white font-mono text-base sm:text-lg text-center shadow-inner">
+                                G = ( V, &Sigma;, R, S )
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-lg bg-emerald-700 text-white font-mono font-bold flex items-center justify-center shrink-0">V</span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-slate-900">Variabel (Non-Terminal)</div>
+                                    <div class="text-slate-600">Himpunan berhingga simbol sintaksis yang masih bisa diturunkan (misal: S, E, A).</div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-lg bg-teal-700 text-white font-mono font-bold flex items-center justify-center shrink-0">&Sigma;</span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-slate-900">Simbol Terminal</div>
+                                    <div class="text-slate-600">Alfabet karakter pembentuk string akhir, saling lepas dari V (V &cap; &Sigma; = &empty;).</div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-lg bg-orange-600 text-white font-mono font-bold flex items-center justify-center shrink-0">R</span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-slate-900">Aturan Produksi (Rules)</div>
+                                    <div class="text-slate-600">Relasi berbentuk <code class="text-emerald-700 font-bold">A &rarr; &alpha;</code> di mana A &isin; V dan &alpha; &isin; (V &cup; &Sigma;)*.</div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 text-white font-mono font-bold flex items-center justify-center shrink-0">S</span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-slate-900">Start Symbol</div>
+                                    <div class="text-slate-600">Variabel awal tempat seluruh proses derivasi dimulai (S &isin; V).</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Chomsky Hierarchy Explorer (Clean Non-Overlapping SVG Concentric Diagram) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Concentric Diagram -->
+                    <div class="lg:col-span-6 academic-card rounded-2xl p-6 flex flex-col items-center justify-center relative min-h-[410px]">
+                        <div class="text-xs font-mono text-slate-500 mb-3 text-center">Klik cincin atau tombol di bawah untuk inspeksi detail</div>
+
+                        <svg viewBox="0 0 420 420" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Diagram Konsentris Hierarki Chomsky">
+                            <!-- Type 0: Outer Ring (r = 200) -->
+                            <g id="ring-0" onclick="selectChomsky(0)" class="cursor-pointer group">
+                                <circle cx="210" cy="210" r="200" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5" class="transition-colors group-hover:fill-slate-200/80" />
+                                <text x="210" y="31" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Type 0 • Unrestricted</text>
+                            </g>
+
+                            <!-- Type 1: Second Ring (r = 158) -->
+                            <g id="ring-1" onclick="event.stopPropagation(); selectChomsky(1)" class="cursor-pointer group">
+                                <circle cx="210" cy="210" r="158" fill="#ECFDF5" stroke="#0D9488" stroke-width="2.5" class="transition-colors group-hover:fill-emerald-100/70" />
+                                <text x="210" y="73" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Type 1 • Context-Sensitive</text>
+                            </g>
+
+                            <!-- Type 2 (CFG): Third Ring (r = 116) -->
+                            <g id="ring-2" onclick="event.stopPropagation(); selectChomsky(2)" class="cursor-pointer group">
+                                <circle cx="210" cy="210" r="116" fill="#D1FAE5" stroke="#047857" stroke-width="3" class="transition-colors group-hover:fill-emerald-200/80" />
+                                <text x="210" y="115" text-anchor="middle" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">Type 2 • Context-Free</text>
+                            </g>
+
+                            <!-- Type 3: Inner Circle (r = 72) -->
+                            <g id="ring-3" onclick="event.stopPropagation(); selectChomsky(3)" class="cursor-pointer group">
+                                <circle cx="210" cy="210" r="72" fill="#047857" stroke="#064E3B" stroke-width="2.5" class="transition-colors group-hover:fill-emerald-800" />
+                                <text x="210" y="204" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Type 3</text>
+                                <text x="210" y="222" text-anchor="middle" fill="#D1FAE5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Regular</text>
+                            </g>
+                        </svg>
+
+                        <div class="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-mono">
+                            <button onclick="selectChomsky(3)" class="chomsky-tab px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200" data-type="3">Type 3</button>
+                            <button onclick="selectChomsky(2)" class="chomsky-tab px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold shadow-xs" data-type="2">Type 2 (CFG)</button>
+                            <button onclick="selectChomsky(1)" class="chomsky-tab px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200" data-type="1">Type 1</button>
+                            <button onclick="selectChomsky(0)" class="chomsky-tab px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200" data-type="0">Type 0</button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Detail Panel -->
+                    <div class="lg:col-span-6 academic-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div id="chomsky-detail-content">
+                            <!-- Populated via JS -->
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>Relasi Inklusi Himpunan:</span>
+                            <code class="text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded font-mono font-bold">Regular &subset; CFL &subset; CSL &subset; RE</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.2 WHY (MENGAPA CFG DIBUTUHKAN?) -->
+            <section id="why-cfg" class="scroll-mt-32">
+                <div class="mb-8">
+                    <span class="text-emerald-700 font-mono text-xs font-bold uppercase tracking-widest block mb-1.5">Bagian 1.2 • Urgensi & Keterbatasan Regular Language</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Why: Mengapa Kita Membutuhkan CFG?</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                        Bahasa Regular (Regex / Finite Automata) tidak memiliki memori untuk menghitung jumlah kemunculan simbol secara tak terbatas. Di sinilah CFG hadir sebagai solusi fundamental.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="academic-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-5">
+                            <i data-lucide="braces" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Struktur Bersarang (Nested)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Finite Automata gagal mengenali pasangan tanda kurung seimbang <code class="text-emerald-800 bg-emerald-50 px-1 rounded font-mono">((()))</code> atau tag HTML <code class="text-emerald-800 bg-emerald-50 px-1 rounded font-mono">&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;</code> dengan kedalaman sembarang karena tidak punya memori pencatat kedalaman.
+                        </p>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-700">
+                            L = { a<sup>n</sup>b<sup>n</sup> | n &ge; 1 } &notin; Regular<br>
+                            <span class="text-emerald-700 font-bold">Namun: L &isin; Context-Free!</span>
+                        </div>
+                    </div>
+
+                    <div class="academic-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1">
+                        <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center mb-5">
+                            <i data-lucide="git-fork" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Rekursi & Sintaks Pemrograman</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Ekspresi matematika dan kode program bersifat rekursif (sebuah blok <code class="font-mono text-teal-800">if-else</code> dapat memuat blok <code class="font-mono text-teal-800">if-else</code> lainnya). Aturan produksi rekursif pada CFG memodelkan hierarki ini secara alami.
+                        </p>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-teal-800 font-semibold">
+                            E &rarr; E + E | E * E | ( E ) | id
+                        </div>
+                    </div>
+
+                    <div class="academic-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1">
+                        <div class="w-11 h-11 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center mb-5">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Efisiensi Parsing Praktis</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Berbeda dengan Context-Sensitive Grammar (Type 1) yang eksponensial dan lambat diurai, CFG memiliki algoritma <em>parsing</em> yang sangat cepat seperti LL(k), LR(k), dan CYK dengan kompleksitas polinomial.
+                        </p>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-700">
+                            Kompleksitas Parsing: <span class="text-emerald-700 font-bold">O(n)</span> s/d <span class="text-orange-700 font-bold">O(n&sup3;)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3 HOW (DERIVATION & PARSE TREE BUILDER) -->
+            <section id="how-derivation" class="scroll-mt-32">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-emerald-700 font-mono text-xs font-bold uppercase tracking-widest block mb-1.5">Bagian 1.3 • Mekanisme Penurunan</span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">How: Derivasi & Parse Tree Interaktif</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm max-w-md">
+                        Pilih skenario tata bahasa di bawah dan jalankan langkah demi langkah untuk melihat bagaimana <strong class="text-slate-900">Leftmost Derivation</strong> membentuk <em class="text-slate-900">Parse Tree</em>.
+                    </p>
+                </div>
+
+                <div class="academic-card rounded-2xl p-6 sm:p-8">
+                    <!-- Controls Header -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs text-slate-500 font-semibold mr-1">Pilih Grammar:</span>
+                            <button onclick="loadTreePreset(0)" id="preset-btn-0" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition shadow-xs">
+                                1. Ekspresi Aritmatika
+                            </button>
+                            <button onclick="loadTreePreset(1)" id="preset-btn-1" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">
+                                2. Kurung Seimbang (())
+                            </button>
+                            <button onclick="loadTreePreset(2)" id="preset-btn-2" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">
+                                3. Sintaksis Kalimat
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="resetDerivation()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition inline-flex items-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Reset</span>
+                            </button>
+                            <button onclick="stepDerivation()" id="btn-step-tree" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                <span>Langkah Berikutnya</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grammar Info & Derivation Steps + Visual Tree -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+                        <!-- Left: Rules & Derivation Trace -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-mono text-slate-500 mb-2">Aturan Produksi (R):</div>
+                                <div id="tree-grammar-rules" class="font-mono text-xs sm:text-sm text-emerald-800 font-semibold space-y-1"></div>
+                                <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
+                                    <span class="text-slate-500 font-medium">Target String:</span>
+                                    <code id="tree-target-string" class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-mono font-bold"></code>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Jejak Leftmost Derivation</span>
+                                    <span id="tree-step-counter" class="text-xs font-mono font-bold text-emerald-700">Langkah 0 / 0</span>
+                                </div>
+                                <div id="derivation-steps-list" class="space-y-2 font-mono text-xs max-h-[240px] overflow-y-auto pr-1">
+                                    <!-- Steps injected here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Interactive Parse Tree SVG Canvas -->
+                        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between min-h-[370px]">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                                <span class="font-mono font-semibold">Visualisasi Parse Tree</span>
+                                <div class="flex items-center gap-3">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-700 inline-block"></span> Variabel</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-orange-600 inline-block"></span> Terminal</span>
+                                </div>
+                            </div>
+
+                            <div class="w-full overflow-x-auto flex items-center justify-center my-auto bg-white rounded-xl border border-slate-100 p-2">
+                                <svg id="parse-tree-svg" viewBox="0 0 600 320" class="w-full max-w-[600px] h-auto"></svg>
+                            </div>
+
+                            <div class="mt-2 pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+                                <span class="text-slate-500 font-medium">Hasil Daun (Yield):</span>
+                                <code id="tree-yield-output" class="font-mono text-orange-700 font-bold">E</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.4 MESIN LOGIC: PUSHDOWN AUTOMATA (WHAT & HOW) -->
+            <section id="pda-machine" class="scroll-mt-32">
+                <div class="mb-8">
+                    <span class="text-emerald-700 font-mono text-xs font-bold uppercase tracking-widest block mb-1.5">Bagian 1.4 • Mesin Pengenal Bahasa</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Mesin Logic: Pushdown Automata (PDA)</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-3xl">
+                        Jika Finite Automata (DFA/NFA) adalah mesin untuk Regular Language, maka <strong class="text-emerald-800">Pushdown Automata (PDA)</strong> adalah mesin abstrak pengenal Context-Free Language.
+                    </p>
+                </div>
+
+                <!-- What & How Architecture Explanation -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="academic-card rounded-2xl p-6">
+                        <div class="flex items-center gap-2 text-emerald-700 font-mono text-xs font-bold uppercase mb-3">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                            <span>What: Komponen 7-Tuple PDA</span>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            PDA adalah <strong class="text-slate-900">NFA yang dilengkapi memori tambahan berupa Stack (Tumpukan LIFO — Last-In, First-Out)</strong> berkapasitas tak terbatas. Secara formal didefinisikan sebagai:
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm text-center mb-4">
+                            M = ( Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, Z<sub>0</sub>, F )
+                        </div>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 font-mono">
+                            <li><strong class="text-emerald-700">Q</strong> : Himpunan state</li>
+                            <li><strong class="text-emerald-700">&Sigma;</strong> : Alfabet input</li>
+                            <li><strong class="text-emerald-700">&Gamma;</strong> : Alfabet simbol stack</li>
+                            <li><strong class="text-emerald-700">&delta;</strong> : Fungsi transisi</li>
+                            <li><strong class="text-emerald-700">q<sub>0</sub></strong> : State awal</li>
+                            <li><strong class="text-emerald-700">Z<sub>0</sub></strong> : Simbol dasar stack</li>
+                            <li class="sm:col-span-2"><strong class="text-emerald-700">F</strong> : Himpunan state penerima (Final)</li>
+                        </ul>
+                    </div>
+
+                    <div class="academic-card rounded-2xl p-6">
+                        <div class="flex items-center gap-2 text-teal-700 font-mono text-xs font-bold uppercase mb-3">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            <span>How: Prinsip Kerja Operasi Stack</span>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pada setiap langkah komputasi, PDA membaca simbol input saat ini, memeriksa simbol puncak Stack (<em>Top of Stack</em>), lalu berpindah state sekaligus memodifikasi Stack:
+                        </p>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold">PUSH</span>
+                                <span class="text-slate-700">Menambahkan simbol baru ke puncak stack (misal: membaca <code class="text-emerald-800 font-bold">'a'</code> atau <code class="text-emerald-800 font-bold">'('</code>, dorong penanda ke stack).</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                                <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono font-bold">POP</span>
+                                <span class="text-slate-700">Mengeluarkan simbol puncak stack saat membaca pasangan penutupnya (<code class="text-orange-800 font-bold">'b'</code> atau <code class="text-orange-800 font-bold">')'</code>).</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-mono font-bold">ACCEPT</span>
+                                <span class="text-slate-700">String diterima jika seluruh pita input habis terbaca dan stack kembali menyisakan simbol awal <code class="text-teal-800 font-bold">Z<sub>0</sub></code>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE PDA SIMULATOR -->
+                <div class="academic-card rounded-2xl p-6 sm:p-8 border-emerald-200 emerald-shadow">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-700 animate-ping"></span>
+                                <span>SIMULATOR INTERAKTIF PDA</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <span class="text-sm font-bold text-slate-800">Mode Bahasa:</span>
+                                <button onclick="setPdaLanguage('anbn')" id="pda-mode-anbn" class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-mono text-xs font-bold transition">
+                                    L = { aⁿbⁿ | n &ge; 1 }
+                                </button>
+                                <button onclick="setPdaLanguage('parens')" id="pda-mode-parens" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-mono text-xs font-semibold border border-slate-200 transition">
+                                    Balanced Parentheses ( )
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- String Input & Quick Presets -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-emerald-700 focus-within:ring-2 focus-within:ring-emerald-700/15">
+                                <span class="text-xs text-slate-500 font-mono mr-2">Input:</span>
+                                <input id="pda-input" type="text" value="aabb" maxlength="12" placeholder="misal: aabb" class="bg-transparent text-slate-900 font-mono font-bold text-sm w-28 focus:outline-none">
+                            </div>
+                            <div id="pda-presets-container" class="flex flex-wrap gap-1.5">
+                                <!-- Presets populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Main Workspace -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-stretch">
+                        <!-- Left: Tape, State & Controls -->
+                        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                            <!-- Input Tape -->
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-mono mb-3">
+                                    <span class="font-semibold">INPUT TAPE (HEAD POINTER)</span>
+                                    <span id="pda-head-pos" class="font-bold text-emerald-700">Posisi: 0</span>
+                                </div>
+                                <div id="pda-tape-container" class="flex flex-wrap items-center gap-2 min-h-[56px]">
+                                    <!-- Tape cells rendered via JS -->
+                                </div>
+                            </div>
+
+                            <!-- State Machine Diagram Visual -->
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-mono font-semibold text-slate-500 mb-3">STATUS STATE AUTOMATA SAAT INI</div>
+                                <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center font-mono text-xs">
+                                    <div id="state-q0" class="p-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-900 font-bold transition-all">
+                                        q<sub>0</sub><br><span id="state-q0-desc" class="text-[10px] font-normal text-emerald-700">Baca 'a' (Push)</span>
+                                    </div>
+                                    <div id="state-q1" class="p-3 rounded-xl border border-slate-200 bg-white text-slate-500 transition-all">
+                                        q<sub>1</sub><br><span id="state-q1-desc" class="text-[10px] font-normal text-slate-400">Baca 'b' (Pop)</span>
+                                    </div>
+                                    <div id="state-qacc" class="p-3 rounded-xl border border-slate-200 bg-white text-slate-500 transition-all">
+                                        q<sub>accept</sub><br><span class="text-[10px] font-normal text-slate-400">Accepted</span>
+                                    </div>
+                                    <div id="state-qrej" class="p-3 rounded-xl border border-slate-200 bg-white text-slate-500 transition-all">
+                                        q<sub>reject</sub><br><span class="text-[10px] font-normal text-slate-400">Rejected</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Log / Status Message & Controls -->
+                            <div class="space-y-4">
+                                <div id="pda-status-banner" class="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm font-mono text-slate-700">
+                                    Siap menjalankan simulasi. Klik <strong class="text-emerald-800">Step</strong> atau <strong class="text-emerald-800">Auto Run</strong>.
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button onclick="initPdaSimulation()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition inline-flex items-center gap-1.5">
+                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                        <span>Reset</span>
+                                    </button>
+                                    <button onclick="stepPda()" id="btn-pda-step" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                                        <i data-lucide="step-forward" class="w-3.5 h-3.5"></i>
+                                        <span>Step</span>
+                                    </button>
+                                    <button onclick="toggleAutoPda()" id="btn-pda-auto" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                                        <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                                        <span>Auto Run</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Visual LIFO Stack -->
+                        <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-between">
+                            <div class="w-full flex items-center justify-between text-xs font-mono text-slate-500 mb-3">
+                                <span class="font-semibold">MEMORI STACK (LIFO)</span>
+                                <span id="pda-stack-op" class="text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-bold">IDLE</span>
+                            </div>
+
+                            <!-- U-Shaped Stack Container -->
+                            <div class="w-48 sm:w-56 flex-1 min-h-[240px] border-x-4 border-b-4 border-emerald-300 rounded-b-2xl p-3 flex flex-col-reverse justify-start gap-2 bg-white shadow-inner relative">
+                                <div id="pda-stack-visual" class="flex flex-col-reverse gap-2 w-full">
+                                    <!-- Stack blocks injected via JS -->
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-[11px] font-mono text-slate-500 text-center">
+                                Z<sub>0</sub> = Simbol Dasar Tumpukan (Bottom Marker)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.5 EXAMPLES (STUDI KASUS CFG & CFL) -->
+            <section id="examples" class="scroll-mt-32">
+                <div class="mb-8">
+                    <span class="text-emerald-700 font-mono text-xs font-bold uppercase tracking-widest block mb-1.5">Bagian 1.5 • Contoh & Analisis</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Examples: Ragam Pola Context-Free</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                        Pilih kategori bahasa di bawah untuk melihat formulasi aturan produksinya beserta perbandingan contoh string yang diterima (valid) dan ditolak (invalid).
+                    </p>
+                </div>
+
+                <!-- Interactive Example Tabs -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="selectExample(0)" class="ex-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 text-white transition shadow-xs" data-idx="0">
+                        1. Bahasa a<sup>n</sup>b<sup>n</sup>
+                    </button>
+                    <button onclick="selectExample(1)" class="ex-tab px-4 py-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-idx="1">
+                        2. Palindrom Biner
+                    </button>
+                    <button onclick="selectExample(2)" class="ex-tab px-4 py-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-idx="2">
+                        3. Ekspresi Aritmatika
+                    </button>
+                    <button onclick="selectExample(3)" class="ex-tab px-4 py-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-idx="3">
+                        4. Sintaks If-Else & HTML
+                    </button>
+                </div>
+
+                <div id="example-display-card" class="academic-card rounded-2xl p-6 sm:p-8">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 2: PEMANFAATAN PENGETAHUAN                         -->
+        <!-- ========================================================= -->
+        <div id="section-bagian-2" class="space-y-12 pt-10 border-t-2 border-slate-200 scroll-mt-32">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-mono font-bold mb-3">
+                    <span>BAGIAN 2 • APLIKASI & IMPLEMENTASI NYATA</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    Pemanfaatan Pengetahuan
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
+                    Konsep tata bahasa formal dan mesin automata menjadi fondasi utama dalam komputasi—mulai dari cara <strong class="text-slate-900">Compiler</strong> menerjemahkan kode sumber, penguraian bahasa alami (<strong class="text-slate-900">NLP</strong>), validasi <strong class="text-slate-900">JSON/HTML</strong>, mesin pencarian <strong class="text-slate-900">Regex</strong>, hingga perancangan <strong class="text-slate-900">sirkuit digital & protokol jaringan</strong>.
+                </p>
+            </div>
+
+            <!-- Interactive Mini Demo: Compiler Lexical & Syntax Analyzer -->
+            <div class="academic-card rounded-2xl p-6 sm:p-8 border-emerald-200 bg-gradient-to-br from-white to-emerald-50/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-700 mb-1">
+                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                            <span>DEMO TERAPAN COMPILER PIPELINE</span>
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900">Code Tokenizer (DFA) & Syntax Validator (CFG Parser)</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setCompilerPreset('x = 10 + 25 * 2')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-xs font-mono text-emerald-800 border border-slate-200">x = 10 + 25 * 2</button>
+                        <button onclick="setCompilerPreset('total = (a + b) * 3')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-xs font-mono text-emerald-800 border border-slate-200">total = (a + b) * 3</button>
+                        <button onclick="setCompilerPreset('x = 10 + * 5')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-xs font-mono text-rose-600 border border-slate-200">x = 10 + * 5 (Error)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
+                    <!-- Input Expression -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1. Kode Sumber (Source Code)</label>
+                        <input id="compiler-input" type="text" value="x = 10 + 25 * 2" oninput="runCompilerDemo()" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 font-mono text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15">
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Ketik ekspresi assignment aritmatika sederhana (variabel, angka, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, dan tanda kurung).
+                        </p>
+                    </div>
+
+                    <!-- Stage 1: Lexical Analysis (DFA) -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">2. Lexical Analysis (DFA/Regex)</span>
+                            <span class="text-[11px] font-mono text-slate-400">Token Stream</span>
+                        </div>
+                        <div id="lexer-output" class="p-4 rounded-xl bg-white border border-slate-200 min-h-[115px] flex flex-wrap gap-1.5 content-start">
+                            <!-- Tokens injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Syntax Analysis (CFG Parser) -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-orange-700 uppercase tracking-wider">3. Syntax Analysis (CFG/PDA)</span>
+                            <span class="text-[11px] font-mono text-slate-400">Grammar Check</span>
+                        </div>
+                        <div id="parser-output" class="p-4 rounded-xl bg-white border border-slate-200 min-h-[115px] flex flex-col justify-center">
+                            <!-- Validation result injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Bidang Pemanfaatan Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Desain Compiler & Interpreter -->
+                <div class="academic-card rounded-2xl p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800">DFA + CFG/PDA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">1. Desain Compiler & Interpreter</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Bahasa pemrograman (C++, Python, Java, Rust) memakai <strong class="text-slate-800">Finite Automata</strong> pada tahap <em>Lexical Analysis</em> untuk memecah karakter menjadi token, lalu <strong class="text-slate-800">CFG & Pushdown Automata</strong> pada tahap <em>Syntax Analysis (Parser)</em> untuk membangun <em>Abstract Syntax Tree (AST)</em>.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs font-mono text-emerald-700 font-semibold">
+                        Implementasi: GCC, LLVM, V8 Engine, Yacc/Bison
+                    </div>
+                </div>
+
+                <!-- 2. NLP & Sintaks Linguistik -->
+                <div class="academic-card rounded-2xl p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center">
+                                <i data-lucide="languages" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-teal-50 text-teal-800">PCFG & Linguistik</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">2. Pemrosesan Bahasa Alami (NLP)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Hierarki Chomsky berakar dari studi linguistik. Dalam NLP, <strong class="text-slate-800">Probabilistic Context-Free Grammar (PCFG)</strong> digunakan untuk mengurai struktur kalimat (Subjek, Predikat, Objek / Frasa Nomina & Verba), menyelesaikan ambiguitas kalimat, serta membantu mesin penerjemah.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs font-mono text-teal-800 font-semibold">
+                        Implementasi: Constituency Parsing, Grammar Checker
+                    </div>
+                </div>
+
+                <!-- 3. Validasi Format Data & Markup Language -->
+                <div class="academic-card rounded-2xl p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center">
+                                <i data-lucide="file-code-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-orange-50 text-orange-800">Nested CFG</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">3. Validasi Format Data & Markup</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Struktur bersarang pada <strong class="text-slate-800">JSON, XML, dan HTML</strong> (seperti objek di dalam objek atau tag pembuka-penutup berpasangan) didefinisikan secara formal menggunakan CFG agar peramban web dan API dapat memvalidasi keutuhan struktur dokumen.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs font-mono text-orange-700 font-semibold">
+                        Implementasi: HTML5 DOM Parser, JSON Schema
+                    </div>
+                </div>
+
+                <!-- 4. Pengenalan Pola & Pencarian Teks (Regex Engine) -->
+                <div class="academic-card rounded-2xl p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="scan-search" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800">NFA / DFA Engine</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">4. Pengenalan Pola & Regex Engine</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Setiap ekspresi reguler (<strong class="text-slate-800">Regex</strong>) dikonversi menjadi NFA lalu DFA untuk memvalidasi format email, URL, ekstraksi log server, serta pemindaian tanda tangan ancaman siber (IDS/WAF) dengan kecepatan linear.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs font-mono text-emerald-700 font-semibold">
+                        Implementasi: Validator Form, Log Parser, Snort IDS
+                    </div>
+                </div>
+
+                <!-- 5. Desain Sirkuit Digital & Protokol Jaringan -->
+                <div class="academic-card rounded-2xl p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1 md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-teal-50 text-teal-800">Finite State Machine (FSM)</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">5. Desain Sirkuit Digital & Protokol Jaringan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Perancangan rangkaian logika sekuensial (<em>flip-flop</em>, unit kendali prosesor), sistem kontrol lampu lalu lintas otomatis, hingga mekanisme status protokol komunikasi jaringan (seperti <strong class="text-slate-800">TCP Three-Way Handshake</strong>: <code>LISTEN &rarr; SYN-SENT &rarr; ESTABLISHED</code>) dimodelkan menggunakan <strong class="text-slate-800">Finite State Machine (FSM)</strong> guna menjamin keandalan transisi dan mencegah <em>deadlock</em>.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs font-mono text-teal-800 font-semibold">
+                        Implementasi: Desain VLSI/FPGA, Kontrol Lampu Lalu Lintas, Protokol TCP/IP
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- KUIS INTERAKTIF MINI (5 PERTANYAAN PILIHAN GANDA)         -->
+        <!-- ========================================================= -->
+        <section id="quiz-section" class="scroll-mt-32 pt-8 border-t-2 border-slate-200">
+            <div class="academic-card rounded-2xl p-6 sm:p-10 emerald-shadow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-emerald-700 font-mono text-xs font-bold uppercase tracking-widest block mb-1">Evaluasi Pemahaman • Bagian 1 & Bagian 2</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kuis Interaktif Mini (5 Soal)</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 font-mono text-sm text-emerald-900">
+                            Skor Anda: <span id="quiz-score" class="font-extrabold">0</span> / 5
+                        </div>
+                        <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition">
+                            Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="border-t border-slate-200 bg-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-700"></span>
+                <span class="text-slate-900 font-bold">Syafira Azza Ramadhani</span>
+                <span class="font-mono text-emerald-700 font-semibold">(NIM: D121251019)</span>
+            </div>
+            <div class="font-mono text-slate-400">
+                CFG/CFL (Chomsky Type 2) • Pushdown Automata • Pemanfaatan Pengetahuan
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE JAVASCRIPT LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // 0. DUAL MAIN NAVIGATION TAB SWITCHER (BAGIAN 1 vs BAGIAN 2)
+        // ---------------------------------------------------------
+        function switchMainTopic(part) {
+            const tab1 = document.getElementById('main-tab-1');
+            const tab2 = document.getElementById('main-tab-2');
+            const card1 = document.getElementById('hero-card-1');
+            const card2 = document.getElementById('hero-card-2');
+
+            if (part === 1) {
+                tab1.className = "flex items-center justify-between px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition text-left";
+                tab2.className = "flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-800 border border-slate-200 font-bold text-xs sm:text-sm transition text-left";
+                
+                card1.className = "cursor-pointer rounded-2xl p-5 bg-white border-2 border-emerald-700 shadow-md transition flex items-start gap-4";
+                card2.className = "cursor-pointer rounded-2xl p-5 bg-white border-2 border-slate-200 hover:border-orange-500 shadow-xs transition flex items-start gap-4";
+
+                document.getElementById('section-bagian-1').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                tab2.className = "flex items-center justify-between px-4 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs sm:text-sm shadow-sm transition text-left";
+                tab1.className = "flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 font-bold text-xs sm:text-sm transition text-left";
+
+                card2.className = "cursor-pointer rounded-2xl p-5 bg-white border-2 border-orange-600 shadow-md transition flex items-start gap-4";
+                card1.className = "cursor-pointer rounded-2xl p-5 bg-white border-2 border-slate-200 hover:border-emerald-600 shadow-xs transition flex items-start gap-4";
+
+                document.getElementById('section-bagian-2').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function showAllAndScroll(targetId) {
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        // ---------------------------------------------------------
+        // 1. CHOMSKY HIERARCHY INTERACTIVE DATA & LOGIC
+        // ---------------------------------------------------------
+        const chomskyData = {
+            0: {
+                badge: "Chomsky Type 0 • Kelas Terluas",
+                badgeClass: "bg-slate-100 text-slate-700 border border-slate-300",
+                title: "Unrestricted Grammar (Recursively Enumerable)",
+                ruleFormat: "&alpha; &rarr; &beta;",
+                ruleDesc: "Di mana &alpha; &isin; (V &cup; &Sigma;)+ (minimal memuat satu variabel) dan &beta; &isin; (V &cup; &Sigma;)* (boleh string kosong &epsilon;). Tidak ada batasan pada bentuk aturan produksi.",
+                machine: "Turing Machine (Mesin Turing)",
+                examples: "Semua bahasa yang dapat dihitung secara algoritmik (komputasi umum).",
+                relation: "Merupakan kelas terluas yang mencakup Type 1, Type 2 (CFG), dan Type 3."
+            },
+            1: {
+                badge: "Chomsky Type 1 • Kontekstual",
+                badgeClass: "bg-teal-50 text-teal-800 border border-teal-200",
+                title: "Context-Sensitive Grammar (CSG)",
+                ruleFormat: "&alpha;A&beta; &rarr; &alpha;&gamma;&beta;",
+                ruleDesc: "Variabel A hanya dapat diturunkan menjadi &gamma; (&gamma; &ne; &epsilon;) apabila berada di dalam konteks kiri &alpha; dan konteks kanan &beta;. Panjang untaian tidak pernah menyusut (|LHS| &le; |RHS|).",
+                machine: "Linear Bounded Automata (LBA)",
+                examples: "L = { aⁿbⁿcⁿ | n &ge; 1 } (tiga simbol berbeda dengan jumlah sama).",
+                relation: "Lebih ekspresif daripada CFG, namun proses penguraiannya (parsing) memakan waktu eksponensial."
+            },
+            2: {
+                badge: "Chomsky Type 2 • Fokus Utama Materi",
+                badgeClass: "bg-emerald-100 text-emerald-900 border border-emerald-300",
+                title: "Context-Free Grammar (CFG)",
+                ruleFormat: "A &rarr; &gamma;",
+                ruleDesc: "Ruas kiri hanya berupa SATU simbol variabel tunggal (A &isin; V), sedangkan ruas kanan &gamma; &isin; (V &cup; &Sigma;)* adalah untaian terminal/variabel. Penggantian berlaku bebas tanpa bergantung pada konteks simbol di sebelahnya.",
+                machine: "Pushdown Automata (PDA)",
+                examples: "L = { aⁿbⁿ | n &ge; 1 }, ekspresi aritmatika bersarang, blok sintaksis HTML/JSON.",
+                relation: "Posisi ideal: cukup kuat memodelkan struktur bersarang bahasa pemrograman, namun tetap efisien di-parse."
+            },
+            3: {
+                badge: "Chomsky Type 3 • Paling Terbatas",
+                badgeClass: "bg-orange-50 text-orange-800 border border-orange-200",
+                title: "Regular Grammar (Right / Left Linear)",
+                ruleFormat: "A &rarr; aB  atau  A &rarr; a",
+                ruleDesc: "Ruas kiri satu variabel A, dan ruas kanan maksimal hanya memuat satu terminal diikuti satu variabel (linear kanan) atau sebaliknya. Tidak memiliki memori untuk pencocokan bersarang.",
+                machine: "Finite State Automata (DFA / NFA) & Regex",
+                examples: "L = { a*b* }, validasi format email, tokenisasi kata kunci (lexer).",
+                relation: "Himpunan bagian sejati dari CFL (setiap bahasa Regular pasti merupakan bahasa Context-Free)."
+            }
+        };
+
+        function selectChomsky(type) {
+            const data = chomskyData[type];
+            const container = document.getElementById('chomsky-detail-content');
+            
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full ${data.badgeClass} text-xs font-mono font-bold">
+                        ${data.badge}
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${data.title}</h3>
+                    <div class="p-3.5 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+                        <span class="text-xs text-slate-400 font-mono">Bentuk Aturan:</span>
+                        <code class="text-base sm:text-lg font-mono font-bold text-emerald-300">${data.ruleFormat}</code>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">${data.ruleDesc}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[11px] font-mono text-slate-500 mb-1">Mesin Pengenal:</div>
+                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${data.machine}</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[11px] font-mono text-slate-500 mb-1">Contoh Bahasa:</div>
+                            <div class="text-xs font-mono font-semibold text-emerald-800">${data.examples}</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 italic pt-1">${data.relation}</p>
+                </div>
+            `;
+
+            document.querySelectorAll('.chomsky-tab').forEach(btn => {
+                const btnType = parseInt(btn.getAttribute('data-type'));
+                if (btnType === type) {
+                    btn.className = 'chomsky-tab px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold shadow-xs transition';
+                } else {
+                    btn.className = 'chomsky-tab px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition';
+                }
+            });
+        }
+
+        selectChomsky(2);
+
+
+        // ---------------------------------------------------------
+        // 2. DERIVATION & PARSE TREE INTERACTIVE BUILDER
+        // ---------------------------------------------------------
+        const treePresets = [
+            {
+                name: "Ekspresi Aritmatika",
+                rules: [
+                    "E &rarr; E + E | E * E | ( E ) | id"
+                ],
+                target: "id + id * id",
+                steps: [
+                    {
+                        form: "E",
+                        ruleApplied: "Mulai dari Start Symbol E",
+                        yieldStr: "E",
+                        nodes: [
+                            { id: "n1", label: "E", x: 300, y: 40, isTerm: false, parent: null }
+                        ]
+                    },
+                    {
+                        form: "E + E",
+                        ruleApplied: "Gunakan E &rarr; E + E",
+                        yieldStr: "E + E",
+                        nodes: [
+                            { id: "n1", label: "E", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "E", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "+", x: 300, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n4", label: "E", x: 420, y: 125, isTerm: false, parent: "n1" }
+                        ]
+                    },
+                    {
+                        form: "id + E",
+                        ruleApplied: "Leftmost: E kiri &rarr; id",
+                        yieldStr: "id + E",
+                        nodes: [
+                            { id: "n1", label: "E", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "E", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "+", x: 300, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n4", label: "E", x: 420, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n5", label: "id", x: 180, y: 210, isTerm: true, parent: "n2" }
+                        ]
+                    },
+                    {
+                        form: "id + E * E",
+                        ruleApplied: "Leftmost: E kanan &rarr; E * E",
+                        yieldStr: "id + E * E",
+                        nodes: [
+                            { id: "n1", label: "E", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "E", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "+", x: 300, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n4", label: "E", x: 420, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n5", label: "id", x: 180, y: 210, isTerm: true, parent: "n2" },
+                            { id: "n6", label: "E", x: 330, y: 210, isTerm: false, parent: "n4" },
+                            { id: "n7", label: "*", x: 420, y: 210, isTerm: true, parent: "n4" },
+                            { id: "n8", label: "E", x: 510, y: 210, isTerm: false, parent: "n4" }
+                        ]
+                    },
+                    {
+                        form: "id + id * E",
+                        ruleApplied: "Leftmost: E &rarr; id",
+                        yieldStr: "id + id * E",
+                        nodes: [
+                            { id: "n1", label: "E", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "E", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "+", x: 300, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n4", label: "E", x: 420, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n5", label: "id", x: 180, y: 210, isTerm: true, parent: "n2" },
+                            { id: "n6", label: "E", x: 330, y: 210, isTerm: false, parent: "n4" },
+                            { id: "n7", label: "*", x: 420, y: 210, isTerm: true, parent: "n4" },
+                            { id: "n8", label: "E", x: 510, y: 210, isTerm: false, parent: "n4" },
+                            { id: "n9", label: "id", x: 330, y: 285, isTerm: true, parent: "n6" }
+                        ]
+                    },
+                    {
+                        form: "id + id * id",
+                        ruleApplied: "Selesai! E terakhir &rarr; id",
+                        yieldStr: "id + id * id (Valid String)",
+                        nodes: [
+                            { id: "n1", label: "E", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "E", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "+", x: 300, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n4", label: "E", x: 420, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n5", label: "id", x: 180, y: 210, isTerm: true, parent: "n2" },
+                            { id: "n6", label: "E", x: 330, y: 210, isTerm: false, parent: "n4" },
+                            { id: "n7", label: "*", x: 420, y: 210, isTerm: true, parent: "n4" },
+                            { id: "n8", label: "E", x: 510, y: 210, isTerm: false, parent: "n4" },
+                            { id: "n9", label: "id", x: 330, y: 285, isTerm: true, parent: "n6" },
+                            { id: "n10", label: "id", x: 510, y: 285, isTerm: true, parent: "n8" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "Kurung Seimbang",
+                rules: [
+                    "S &rarr; ( S ) | &epsilon;"
+                ],
+                target: "( ( ) )",
+                steps: [
+                    {
+                        form: "S",
+                        ruleApplied: "Mulai dari Start Symbol S",
+                        yieldStr: "S",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null }
+                        ]
+                    },
+                    {
+                        form: "( S )",
+                        ruleApplied: "Gunakan S &rarr; ( S )",
+                        yieldStr: "( S )",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "(", x: 180, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n3", label: "S", x: 300, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: ")", x: 420, y: 125, isTerm: true, parent: "n1" }
+                        ]
+                    },
+                    {
+                        form: "( ( S ) )",
+                        ruleApplied: "Gunakan rekursi S &rarr; ( S )",
+                        yieldStr: "( ( S ) )",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "(", x: 180, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n3", label: "S", x: 300, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: ")", x: 420, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n5", label: "(", x: 210, y: 210, isTerm: true, parent: "n3" },
+                            { id: "n6", label: "S", x: 300, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n7", label: ")", x: 390, y: 210, isTerm: true, parent: "n3" }
+                        ]
+                    },
+                    {
+                        form: "( ( &epsilon; ) ) = ( ( ) )",
+                        ruleApplied: "Selesai! S terdalam &rarr; &epsilon;",
+                        yieldStr: "( ( ) ) (Valid String)",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "(", x: 180, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n3", label: "S", x: 300, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: ")", x: 420, y: 125, isTerm: true, parent: "n1" },
+                            { id: "n5", label: "(", x: 210, y: 210, isTerm: true, parent: "n3" },
+                            { id: "n6", label: "S", x: 300, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n7", label: ")", x: 390, y: 210, isTerm: true, parent: "n3" },
+                            { id: "n8", label: "ε", x: 300, y: 285, isTerm: true, parent: "n6" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "Sintaksis Kalimat",
+                rules: [
+                    "S &rarr; NP VP",
+                    "NP &rarr; Mahasiswa | Mesin",
+                    "VP &rarr; V NP",
+                    "V &rarr; merancang"
+                ],
+                target: "Mahasiswa merancang Mesin",
+                steps: [
+                    {
+                        form: "S",
+                        ruleApplied: "Mulai dari Start Symbol S (Kalimat)",
+                        yieldStr: "S",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null }
+                        ]
+                    },
+                    {
+                        form: "NP VP",
+                        ruleApplied: "Gunakan S &rarr; NP VP",
+                        yieldStr: "NP VP",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "NP", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "VP", x: 410, y: 125, isTerm: false, parent: "n1" }
+                        ]
+                    },
+                    {
+                        form: "Mahasiswa VP",
+                        ruleApplied: "Leftmost: NP &rarr; Mahasiswa",
+                        yieldStr: "Mahasiswa VP",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "NP", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "VP", x: 410, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: "Mahasiswa", x: 180, y: 210, isTerm: true, parent: "n2" }
+                        ]
+                    },
+                    {
+                        form: "Mahasiswa V NP",
+                        ruleApplied: "Leftmost: VP &rarr; V NP",
+                        yieldStr: "Mahasiswa V NP",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "NP", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "VP", x: 410, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: "Mahasiswa", x: 180, y: 210, isTerm: true, parent: "n2" },
+                            { id: "n5", label: "V", x: 340, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n6", label: "NP", x: 480, y: 210, isTerm: false, parent: "n3" }
+                        ]
+                    },
+                    {
+                        form: "Mahasiswa merancang NP",
+                        ruleApplied: "Leftmost: V &rarr; merancang",
+                        yieldStr: "Mahasiswa merancang NP",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "NP", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "VP", x: 410, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: "Mahasiswa", x: 180, y: 210, isTerm: true, parent: "n2" },
+                            { id: "n5", label: "V", x: 340, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n6", label: "NP", x: 480, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n7", label: "merancang", x: 340, y: 285, isTerm: true, parent: "n5" }
+                        ]
+                    },
+                    {
+                        form: "Mahasiswa merancang Mesin",
+                        ruleApplied: "Selesai! NP &rarr; Mesin",
+                        yieldStr: "Mahasiswa merancang Mesin",
+                        nodes: [
+                            { id: "n1", label: "S", x: 300, y: 40, isTerm: false, parent: null },
+                            { id: "n2", label: "NP", x: 180, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n3", label: "VP", x: 410, y: 125, isTerm: false, parent: "n1" },
+                            { id: "n4", label: "Mahasiswa", x: 180, y: 210, isTerm: true, parent: "n2" },
+                            { id: "n5", label: "V", x: 340, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n6", label: "NP", x: 480, y: 210, isTerm: false, parent: "n3" },
+                            { id: "n7", label: "merancang", x: 340, y: 285, isTerm: true, parent: "n5" },
+                            { id: "n8", label: "Mesin", x: 480, y: 285, isTerm: true, parent: "n6" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let currentTreePresetIdx = 0;
+        let currentTreeStep = 0;
+
+        function loadTreePreset(idx) {
+            currentTreePresetIdx = idx;
+            currentTreeStep = 0;
+
+            document.querySelectorAll('.preset-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition shadow-xs';
+                } else {
+                    btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition';
+                }
+            });
+
+            const preset = treePresets[idx];
+            document.getElementById('tree-grammar-rules').innerHTML = preset.rules.map(r => `<div>${r}</div>`).join('');
+            document.getElementById('tree-target-string').textContent = preset.target;
+            renderDerivationState();
+        }
+
+        function stepDerivation() {
+            const preset = treePresets[currentTreePresetIdx];
+            if (currentTreeStep < preset.steps.length - 1) {
+                currentTreeStep++;
+                renderDerivationState();
+            }
+        }
+
+        function resetDerivation() {
+            currentTreeStep = 0;
+            renderDerivationState();
+        }
+
+        function renderDerivationState() {
+            const preset = treePresets[currentTreePresetIdx];
+            const totalSteps = preset.steps.length - 1;
+            const activeData = preset.steps[currentTreeStep];
+
+            document.getElementById('tree-step-counter').textContent = `Langkah ${currentTreeStep} / ${totalSteps}`;
+            document.getElementById('tree-yield-output').textContent = activeData.yieldStr;
+
+            const nextBtn = document.getElementById('btn-step-tree');
+            if (currentTreeStep >= totalSteps) {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Render Derivation Steps History
+            const listEl = document.getElementById('derivation-steps-list');
+            listEl.innerHTML = preset.steps.slice(0, currentTreeStep + 1).map((st, idx) => {
+                const isLatest = idx === currentTreeStep;
+                return `
+                    <div class="p-2.5 rounded-xl border ${isLatest ? 'bg-emerald-50 border-emerald-300 text-slate-900 shadow-2xs' : 'bg-white border-slate-200 text-slate-500'}">
+                        <div class="flex items-center justify-between text-[11px] mb-0.5">
+                            <span class="text-emerald-700 font-bold">${idx === 0 ? 'Start' : 'Step ' + idx}</span>
+                            <span class="text-slate-500">${st.ruleApplied}</span>
+                        </div>
+                        <div class="font-bold text-xs sm:text-sm">${idx === 0 ? '' : '&rArr; '}${st.form}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Parse Tree SVG (Emerald & Terracotta/Orange Palette)
+            const svg = document.getElementById('parse-tree-svg');
+            const nodeMap = {};
+            activeData.nodes.forEach(n => nodeMap[n.id] = n);
+
+            let linesSvg = '';
+            let nodesSvg = '';
+
+            activeData.nodes.forEach(node => {
+                if (node.parent && nodeMap[node.parent]) {
+                    const p = nodeMap[node.parent];
+                    linesSvg += `<line x1="${p.x}" y1="${p.y}" x2="${node.x}" y2="${node.y}" stroke="#94A3B8" stroke-width="2" />`;
+                }
+            });
+
+            activeData.nodes.forEach(node => {
+                const width = Math.max(36, node.label.length * 8 + 16);
+                if (node.isTerm) {
+                    nodesSvg += `
+                        <g class="tree-node">
+                            <rect x="${node.x - width/2}" y="${node.y - 14}" width="${width}" height="28" rx="7" fill="#FFEDD5" stroke="#C2410C" stroke-width="2" />
+                            <text x="${node.x}" y="${node.y + 4}" text-anchor="middle" fill="#9A3412" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">${node.label}</text>
+                        </g>
+                    `;
+                } else {
+                    nodesSvg += `
+                        <g class="tree-node">
+                            <circle cx="${node.x}" cy="${node.y}" r="18" fill="#ECFDF5" stroke="#047857" stroke-width="2.2" />
+                            <text x="${node.x}" y="${node.y + 4}" text-anchor="middle" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">${node.label}</text>
+                        </g>
+                    `;
+                }
+            });
+
+            svg.innerHTML = linesSvg + nodesSvg;
+        }
+
+        loadTreePreset(0);
+
+
+        // ---------------------------------------------------------
+        // 3. INTERACTIVE PUSHDOWN AUTOMATA (PDA) SIMULATOR
+        // ---------------------------------------------------------
+        let pdaMode = "anbn"; // 'anbn' or 'parens'
+        let pdaStr = "aabb";
+        let pdaPos = 0;
+        let pdaState = "q0"; // q0, q1, qacc, qrej
+        let pdaStack = ["Z0"];
+        let pdaFinished = false;
+        let pdaTimer = null;
+
+        function setPdaLanguage(mode) {
+            pdaMode = mode;
+            const btnAnbn = document.getElementById('pda-mode-anbn');
+            const btnParens = document.getElementById('pda-mode-parens');
+            const presetsContainer = document.getElementById('pda-presets-container');
+
+            if (mode === 'anbn') {
+                btnAnbn.className = "px-3 py-1 rounded-lg bg-emerald-700 text-white font-mono text-xs font-bold transition";
+                btnParens.className = "px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-mono text-xs font-semibold border border-slate-200 transition";
+                document.getElementById('state-q0-desc').textContent = "Baca 'a' (Push)";
+                document.getElementById('state-q1-desc').textContent = "Baca 'b' (Pop)";
+                presetsContainer.innerHTML = `
+                    <button onclick="setPdaPreset('aabb')" class="px-2.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-mono font-semibold text-emerald-800 border border-emerald-200">aabb</button>
+                    <button onclick="setPdaPreset('aaabbb')" class="px-2.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-mono font-semibold text-emerald-800 border border-emerald-200">aaabbb</button>
+                    <button onclick="setPdaPreset('aab')" class="px-2.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-mono font-semibold text-rose-700 border border-rose-200">aab (Invalid)</button>
+                `;
+                setPdaPreset('aabb');
+            } else {
+                btnParens.className = "px-3 py-1 rounded-lg bg-emerald-700 text-white font-mono text-xs font-bold transition";
+                btnAnbn.className = "px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-mono text-xs font-semibold border border-slate-200 transition";
+                document.getElementById('state-q0-desc').textContent = "Push '(' / Pop ')'";
+                document.getElementById('state-q1-desc').textContent = "Cek Akhir";
+                presetsContainer.innerHTML = `
+                    <button onclick="setPdaPreset('(())')" class="px-2.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-mono font-semibold text-emerald-800 border border-emerald-200">(())</button>
+                    <button onclick="setPdaPreset('()()')" class="px-2.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-mono font-semibold text-emerald-800 border border-emerald-200">()()</button>
+                    <button onclick="setPdaPreset('(()')" class="px-2.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-mono font-semibold text-rose-700 border border-rose-200">(() (Invalid)</button>
+                `;
+                setPdaPreset('(())');
+            }
+        }
+
+        function setPdaPreset(val) {
+            document.getElementById('pda-input').value = val;
+            initPdaSimulation();
+        }
+
+        function initPdaSimulation() {
+            stopAutoPda();
+
+            const raw = document.getElementById('pda-input').value.trim();
+            pdaStr = raw.length > 0 ? raw : (pdaMode === 'anbn' ? "aabb" : "(())");
+            document.getElementById('pda-input').value = pdaStr;
+
+            pdaPos = 0;
+            pdaState = "q0";
+            pdaStack = ["Z0"];
+            pdaFinished = false;
+
+            document.getElementById('pda-stack-op').textContent = "INIT (Z0)";
+            document.getElementById('pda-status-banner').className = "p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm font-mono text-slate-700";
+            document.getElementById('pda-status-banner').innerHTML = `Mesin diinisialisasi pada state <strong class="text-emerald-800">q0</strong> dengan stack berisi <strong class="text-emerald-800">Z0</strong>.`;
+            renderPdaUI();
+        }
+
+        function stepPda() {
+            if (pdaFinished) return;
+
+            const banner = document.getElementById('pda-status-banner');
+            const opBadge = document.getElementById('pda-stack-op');
+            const topStack = pdaStack[pdaStack.length - 1];
+
+            if (pdaMode === 'anbn') {
+                // Mode 1: L = { a^n b^n | n >= 1 }
+                if (pdaPos >= pdaStr.length) {
+                    if (pdaState === "q1" && topStack === "Z0") {
+                        pdaState = "qacc";
+                        pdaFinished = true;
+                        opBadge.textContent = "ACCEPTED";
+                        banner.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-mono text-emerald-900";
+                        banner.innerHTML = `<strong>ACCEPTED!</strong> Semua input habis terbaca dan stack kembali ke <code class="font-bold">Z0</code>.`;
+                    } else {
+                        pdaState = "qrej";
+                        pdaFinished = true;
+                        opBadge.textContent = "REJECTED";
+                        banner.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs sm:text-sm font-mono text-rose-800";
+                        banner.innerHTML = `<strong>REJECTED!</strong> Input habis, namun kondisi stack (<code class="font-bold">${topStack}</code>) belum kembali ke <code>Z0</code> secara valid.`;
+                    }
+                    stopAutoPda();
+                    renderPdaUI();
+                    return;
+                }
+
+                const ch = pdaStr[pdaPos];
+                if (pdaState === "q0") {
+                    if (ch === 'a') {
+                        pdaStack.push('A');
+                        pdaPos++;
+                        opBadge.textContent = "PUSH 'A'";
+                        banner.innerHTML = `Membaca <strong class="text-emerald-800">'a'</strong> di state <code>q0</code> &rarr; <strong>PUSH 'A'</strong> ke puncak stack.`;
+                    } else if (ch === 'b' && topStack === 'A') {
+                        pdaState = "q1";
+                        pdaStack.pop();
+                        pdaPos++;
+                        opBadge.textContent = "POP 'A'";
+                        banner.innerHTML = `Membaca <strong class="text-orange-700">'b'</strong> pertama &rarr; Transisi ke <code>q1</code> dan <strong>POP 'A'</strong> dari stack.`;
+                    } else {
+                        pdaState = "qrej";
+                        pdaFinished = true;
+                        opBadge.textContent = "REJECTED";
+                        banner.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs sm:text-sm font-mono text-rose-800";
+                        banner.innerHTML = `<strong>REJECTED!</strong> Simbol '<code class="font-bold">${ch}</code>' tidak valid atau tidak memiliki pasangan 'A' di stack.`;
+                        stopAutoPda();
+                    }
+                } else if (pdaState === "q1") {
+                    if (ch === 'b' && topStack === 'A') {
+                        pdaStack.pop();
+                        pdaPos++;
+                        opBadge.textContent = "POP 'A'";
+                        banner.innerHTML = `Membaca <strong class="text-orange-700">'b'</strong> di state <code>q1</code> &rarr; <strong>POP 'A'</strong> dari puncak stack.`;
+                    } else {
+                        pdaState = "qrej";
+                        pdaFinished = true;
+                        opBadge.textContent = "REJECTED";
+                        banner.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs sm:text-sm font-mono text-rose-800";
+                        banner.innerHTML = `<strong>REJECTED!</strong> ${ch === 'a' ? "Simbol 'a' muncul setelah 'b' (urutan tidak sesuai)." : "Jumlah 'b' melebihi 'a' (stack sudah kosong pada Z0)."}`;
+                        stopAutoPda();
+                    }
+                }
+            } else {
+                // Mode 2: Balanced Parentheses
+                if (pdaPos >= pdaStr.length) {
+                    if (topStack === "Z0" && pdaStr.length > 0) {
+                        pdaState = "qacc";
+                        pdaFinished = true;
+                        opBadge.textContent = "ACCEPTED";
+                        banner.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-mono text-emerald-900";
+                        banner.innerHTML = `<strong>ACCEPTED!</strong> Seluruh tanda kurung seimbang dan stack kembali ke <code class="font-bold">Z0</code>.`;
+                    } else {
+                        pdaState = "qrej";
+                        pdaFinished = true;
+                        opBadge.textContent = "REJECTED";
+                        banner.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs sm:text-sm font-mono text-rose-800";
+                        banner.innerHTML = `<strong>REJECTED!</strong> Masih terdapat kurung buka '<code class="font-bold">(</code>' yang belum ditutup di dalam stack.`;
+                    }
+                    stopAutoPda();
+                    renderPdaUI();
+                    return;
+                }
+
+                const ch = pdaStr[pdaPos];
+                if (ch === '(') {
+                    pdaStack.push('(');
+                    pdaPos++;
+                    opBadge.textContent = "PUSH '('";
+                    banner.innerHTML = `Membaca <strong class="text-emerald-800">'('</strong> &rarr; <strong>PUSH '('</strong> ke puncak stack.`;
+                } else if (ch === ')' && topStack === '(') {
+                    pdaStack.pop();
+                    pdaPos++;
+                    opBadge.textContent = "POP '('";
+                    banner.innerHTML = `Membaca <strong class="text-orange-700">')'</strong> &rarr; Cocok dengan puncak stack, <strong>POP '('</strong>.`;
+                } else {
+                    pdaState = "qrej";
+                    pdaFinished = true;
+                    opBadge.textContent = "REJECTED";
+                    banner.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs sm:text-sm font-mono text-rose-800";
+                    banner.innerHTML = `<strong>REJECTED!</strong> Karakter '<code class="font-bold">${ch}</code>' tidak memiliki pasangan kurung buka pada stack.`;
+                    stopAutoPda();
+                }
+            }
+
+            renderPdaUI();
+        }
+
+        function stopAutoPda() {
+            if (pdaTimer) {
+                clearInterval(pdaTimer);
+                pdaTimer = null;
+                document.getElementById('btn-pda-auto').innerHTML = `<i data-lucide="play-circle" class="w-3.5 h-3.5"></i><span>Auto Run</span>`;
+                lucide.createIcons();
+            }
+        }
+
+        function toggleAutoPda() {
+            if (pdaTimer) {
+                stopAutoPda();
+                return;
+            }
+            if (pdaFinished) {
+                initPdaSimulation();
+            }
+            document.getElementById('btn-pda-auto').innerHTML = `<i data-lucide="pause-circle" class="w-3.5 h-3.5"></i><span>Pause</span>`;
+            lucide.createIcons();
+            pdaTimer = setInterval(() => {
+                if (pdaFinished) {
+                    stopAutoPda();
+                } else {
+                    stepPda();
+                }
+            }, 850);
+        }
+
+        function renderPdaUI() {
+            document.getElementById('pda-head-pos').textContent = `Posisi Head: ${pdaPos} / ${pdaStr.length}`;
+            const tapeEl = document.getElementById('pda-tape-container');
+            let tapeHtml = '';
+
+            for (let i = 0; i < pdaStr.length; i++) {
+                const isCurrent = (i === pdaPos && !pdaFinished);
+                const isRead = (i < pdaPos);
+                tapeHtml += `
+                    <div class="w-10 h-11 rounded-xl font-mono font-bold text-base flex items-center justify-center border-2 transition-all ${
+                        isCurrent
+                            ? 'bg-emerald-700 text-white border-emerald-800 scale-110 shadow-md'
+                            : isRead
+                            ? 'bg-slate-100 text-slate-400 border-slate-200'
+                            : 'bg-white text-slate-900 border-slate-300'
+                    }">
+                        ${pdaStr[i]}
+                    </div>
+                `;
+            }
+
+            const isAtEnd = (pdaPos === pdaStr.length && !pdaFinished);
+            tapeHtml += `
+                <div class="w-10 h-11 rounded-xl font-mono text-xs flex items-center justify-center border-2 ${
+                    isAtEnd
+                        ? 'bg-emerald-700 text-white border-emerald-800 font-bold scale-105'
+                        : 'bg-white text-slate-400 border-dashed border-slate-300'
+                }">
+                    &epsilon;
+                </div>
+            `;
+            tapeEl.innerHTML = tapeHtml;
+
+            const states = ['q0', 'q1', 'qacc', 'qrej'];
+            states.forEach(st => {
+                const el = document.getElementById(`state-${st}`);
+                if (st === pdaState) {
+                    if (st === 'qacc') {
+                        el.className = "p-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-900 font-bold transition-all shadow-xs";
+                    } else if (st === 'qrej') {
+                        el.className = "p-3 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-800 font-bold transition-all shadow-xs";
+                    } else {
+                        el.className = "p-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-900 font-bold transition-all shadow-xs";
+                    }
+                } else {
+                    el.className = "p-3 rounded-xl border border-slate-200 bg-white text-slate-400 transition-all";
+                }
+            });
+
+            const stackEl = document.getElementById('pda-stack-visual');
+            stackEl.innerHTML = pdaStack.map((item, idx) => {
+                const isBase = item === 'Z0';
+                const isTop = idx === pdaStack.length - 1;
+                return `
+                    <div class="animate-stack-push w-full py-2 rounded-lg font-mono font-bold text-center text-sm border ${
+                        isBase
+                            ? 'bg-slate-100 border-slate-300 text-slate-600'
+                            : isTop
+                            ? 'bg-emerald-700 text-white border-emerald-800 shadow-sm'
+                            : 'bg-emerald-100 border-emerald-300 text-emerald-900'
+                    }">
+                        ${item} ${isTop && !isBase ? '<span class="text-[10px] font-normal ml-1 opacity-90">(TOP)</span>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('pda-input').addEventListener('input', () => {
+            initPdaSimulation();
+        });
+        setPdaLanguage('anbn');
+
+
+        // ---------------------------------------------------------
+        // 4. EXAMPLES SHOWCASE LOGIC
+        // ---------------------------------------------------------
+        const exampleCases = [
+            {
+                title: "Bahasa Simetris Klasik: L = { aⁿbⁿ | n ≥ 1 }",
+                desc: "Bahasa yang mewajibkan setiap simbol 'a' di bagian awal diikuti oleh simbol 'b' dalam kuantitas yang sama persis di bagian akhir.",
+                grammar: "S &rarr; aSb | ab",
+                valid: ["ab (n=1)", "aabb (n=2)", "aaabbb (n=3)", "aaaabbbb (n=4)"],
+                invalid: ["aab (jumlah tidak seimbang)", "abba (urutan tertukar)", "&epsilon; (karena syarat n &ge; 1)"]
+            },
+            {
+                title: "Palindrom Biner (String Simetris Cermin)",
+                desc: "String biner yang terbaca identik baik dari depan maupun dari belakang. Memerlukan memori stack pada PDA untuk mencocokkan paruh pertama dan kedua.",
+                grammar: "S &rarr; 0S0 | 1S1 | 0 | 1 | &epsilon;",
+                valid: ["010", "1001", "01110", "110011"],
+                invalid: ["0110 (bukan cermin)", "100", "0101"]
+            },
+            {
+                title: "Ekspresi Aritmatika & Tanda Kurung",
+                desc: "Tata bahasa dasar yang digunakan oleh parser compiler untuk memvalidasi operasi penjumlahan, perkalian, serta pengelompokan tanda kurung bersarang.",
+                grammar: "E &rarr; E + E | E * E | ( E ) | id",
+                valid: ["id + id", "( id + id ) * id", "((id))"],
+                invalid: ["id + * id (dua operator berurutan)", "( id + id (kurung tidak ditutup)"]
+            },
+            {
+                title: "Struktur Blok If-Else & Tag HTML Bersarang",
+                desc: "Memodelkan pernyataan kondisional bersarang di dalam bahasa pemrograman maupun pasangan tag pembuka dan penutup pada dokumen HTML/XML.",
+                grammar: "Stmt &rarr; if ( Cond ) Stmt else Stmt | if ( Cond ) Stmt | other",
+                valid: ["if ( Cond ) other", "if ( Cond ) other else other", "if ( Cond ) if ( Cond ) other else other"],
+                invalid: ["else other (tanpa if pembuka)", "if Cond other (tanpa tanda kurung)"]
+            }
+        ];
+
+        function selectExample(idx) {
+            document.querySelectorAll('.ex-tab').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'ex-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 text-white transition shadow-xs';
+                } else {
+                    btn.className = 'ex-tab px-4 py-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition';
+                }
+            });
+
+            const item = exampleCases[idx];
+            document.getElementById('example-display-card').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <h3 class="text-xl font-extrabold text-slate-900">${item.title}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">${item.desc}</p>
+                        <div class="p-4 rounded-xl bg-slate-900 text-white">
+                            <div class="text-xs font-mono text-slate-400 mb-1">Aturan Produksi CFG:</div>
+                            <code class="text-base font-mono font-bold text-emerald-300">${item.grammar}</code>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs uppercase mb-3">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                <span>String Diterima (Valid)</span>
+                            </div>
+                            <ul class="space-y-1.5 font-mono text-xs text-slate-800">
+                                ${item.valid.map(v => `<li>• ${v}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                            <div class="flex items-center gap-2 text-rose-700 font-bold text-xs uppercase mb-3">
+                                <i data-lucide="x-circle" class="w-4 h-4"></i>
+                                <span>String Ditolak (Invalid)</span>
+                            </div>
+                            <ul class="space-y-1.5 font-mono text-xs text-slate-800">
+                                ${item.invalid.map(iv => `<li>• ${iv}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        selectExample(0);
+
+
+        // ---------------------------------------------------------
+        // 5. DEMO COMPILER: CODE TOKENIZER (DFA) & CFG SYNTAX PARSER
+        // ---------------------------------------------------------
+        function setCompilerPreset(code) {
+            document.getElementById('compiler-input').value = code;
+            runCompilerDemo();
+        }
+
+        function runCompilerDemo() {
+            const code = document.getElementById('compiler-input').value.trim();
+            const lexerEl = document.getElementById('lexer-output');
+            const parserEl = document.getElementById('parser-output');
+
+            if (!code) {
+                lexerEl.innerHTML = `<span class="text-xs text-slate-400 font-mono">Menunggu input kode...</span>`;
+                parserEl.innerHTML = `<span class="text-xs text-slate-400 font-mono">Belum ada token untuk di-parse.</span>`;
+                return;
+            }
+
+            // Step 1: Lexical Analysis (Regex/DFA Tokenizer)
+            const tokenRegex = /\s*([A-Za-z_][A-Za-z0-9_]*|\d+|=|\+|\-|\*|\/|\(|\)|.)/g;
+            const tokens = [];
+            let match;
+            let hasLexError = false;
+
+            while ((match = tokenRegex.exec(code)) !== null) {
+                const val = match[1];
+                if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(val)) {
+                    tokens.push({ type: 'ID', value: val, color: 'bg-emerald-50 text-emerald-800 border-emerald-200' });
+                } else if (/^\d+$/.test(val)) {
+                    tokens.push({ type: 'NUM', value: val, color: 'bg-teal-50 text-teal-800 border-teal-200' });
+                } else if (val === '=') {
+                    tokens.push({ type: 'ASSIGN', value: val, color: 'bg-orange-50 text-orange-800 border-orange-200' });
+                } else if (/^[\+\-\*\/]$/.test(val)) {
+                    tokens.push({ type: 'OP', value: val, color: 'bg-slate-100 text-slate-800 border-slate-300' });
+                } else if (val === '(') {
+                    tokens.push({ type: 'LPAREN', value: val, color: 'bg-emerald-50 text-emerald-800 border-emerald-200' });
+                } else if (val === ')') {
+                    tokens.push({ type: 'RPAREN', value: val, color: 'bg-emerald-50 text-emerald-800 border-emerald-200' });
+                } else {
+                    hasLexError = true;
+                    tokens.push({ type: 'UNKNOWN', value: val, color: 'bg-rose-50 text-rose-700 border-rose-300' });
+                }
+            }
+
+            lexerEl.innerHTML = tokens.map(t => `
+                <span class="px-2 py-1 rounded-lg border text-[11px] font-mono font-semibold ${t.color}">
+                    ${t.type}:<span class="font-bold">${t.value}</span>
+                </span>
+            `).join('');
+
+            // Step 2: Recursive Descent CFG Parser (Stmt -> ID = Expr; Expr -> Term ((+|-) Term)*; Term -> Factor ((*|/) Factor)*; Factor -> ID | NUM | (Expr))
+            if (hasLexError) {
+                parserEl.innerHTML = `
+                    <div class="text-xs font-mono text-rose-700 bg-rose-50 border border-rose-200 p-3 rounded-xl">
+                        <strong>Lexical Error:</strong> Ditemukan karakter ilegal yang tidak dikenali oleh DFA Tokenizer.
+                    </div>
+                `;
+                return;
+            }
+
+            let pos = 0;
+            function peek() { return tokens[pos]; }
+            function consume() { return tokens[pos++]; }
+
+            function parseFactor() {
+                const tok = peek();
+                if (!tok) throw new Error("Ekspresi tidak lengkap di akhir baris.");
+                if (tok.type === 'ID' || tok.type === 'NUM') {
+                    consume();
+                    return true;
+                }
+                if (tok.type === 'LPAREN') {
+                    consume();
+                    parseExpr();
+                    const close = peek();
+                    if (!close || close.type !== 'RPAREN') {
+                        throw new Error("Tanda kurung tutup ')' hilang.");
+                    }
+                    consume();
+                    return true;
+                }
+                throw new Error(`Token tak terduga '${tok.value}' (diharapkan ID, NUM, atau '(').`);
+            }
+
+            function parseTerm() {
+                parseFactor();
+                while (peek() && peek().type === 'OP' && (peek().value === '*' || peek().value === '/')) {
+                    consume();
+                    parseFactor();
+                }
+            }
+
+            function parseExpr() {
+                parseTerm();
+                while (peek() && peek().type === 'OP' && (peek().value === '+' || peek().value === '-')) {
+                    consume();
+                    parseTerm();
+                }
+            }
+
+            function parseStmt() {
+                if (tokens.length >= 3 && tokens[0].type === 'ID' && tokens[1].type === 'ASSIGN') {
+                    consume(); // ID
+                    consume(); // =
+                    parseExpr();
+                } else {
+                    parseExpr();
+                }
+                if (pos < tokens.length) {
+                    throw new Error(`Token berlebih '${peek().value}' tidak sesuai aturan CFG.`);
+                }
+            }
+
+            try {
+                parseStmt();
+                parserEl.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                            <span>SYNTAX VALID (ACCEPTED)</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Untaian ${tokens.length} token berhasil diturunkan oleh aturan produksi CFG menjadi pohon sintaksis (AST) yang sah.
+                        </p>
+                    </div>
+                `;
+            } catch (err) {
+                parserEl.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                            <span>SYNTAX ERROR (REJECTED)</span>
+                        </div>
+                        <p class="text-xs font-mono text-rose-700 leading-relaxed">${err.message}</p>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        runCompilerDemo();
+
+
+        // ---------------------------------------------------------
+        // 6. INTERACTIVE MINI-QUIZ (5 PERTANYAAN PILIHAN GANDA)
+        // ---------------------------------------------------------
+        const quizQuestions = [
+            {
+                q: "1. Dalam Klasifikasi Hierarki Chomsky, Context-Free Grammar (CFG) menempati tingkatan...",
+                options: [
+                    "Type 0 (Unrestricted Grammar)",
+                    "Type 1 (Context-Sensitive Grammar)",
+                    "Type 2 (Context-Free Grammar)",
+                    "Type 3 (Regular Grammar)"
+                ],
+                answer: 2,
+                explanation: "Tepat! CFG merupakan Chomsky Type 2 dengan bentuk aturan produksi A → γ (satu simbol variabel tunggal di ruas kiri)."
+            },
+            {
+                q: "2. Komponen memori tambahan apa yang membedakan Pushdown Automata (PDA) dari Finite Automata biasa?",
+                options: [
+                    "Queue (Antrian FIFO)",
+                    "Stack (Tumpukan LIFO)",
+                    "Pita baca-tulis dua arah tak terbatas",
+                    "Register aritmatika tetap"
+                ],
+                answer: 1,
+                explanation: "Benar! PDA dilengkapi memori Stack (Last-In, First-Out) untuk mencocokkan struktur bersarang seperti aⁿbⁿ dan tanda kurung seimbang."
+            },
+            {
+                q: "3. Manakah di antara bahasa berikut yang BUKAN bahasa Regular, melainkan Context-Free Language?",
+                options: [
+                    "L = { aⁿ | n ≥ 0 }",
+                    "L = { (ab)ⁿ | n ≥ 1 }",
+                    "L = { aⁿbⁿ | n ≥ 1 }",
+                    "L = { aⁿbⁿcⁿ | n ≥ 1 }"
+                ],
+                answer: 2,
+                explanation: "Betul! aⁿbⁿ membutuhkan pencocokan jumlah 'a' dan 'b' yang identik (CFL), sedangkan aⁿbⁿcⁿ masuk ke Type 1 (Context-Sensitive)."
+            },
+            {
+                q: "4. Pada arsitektur sebuah Compiler, CFG dan Pushdown Automata terutama dimanfaatkan pada tahap...",
+                options: [
+                    "Lexical Analysis (pemecahan karakter menjadi token)",
+                    "Syntax Analysis / Parsing (validasi struktur tata bahasa & AST)",
+                    "Alokasi Register Perangkat Keras",
+                    "Kompresi File Biner Akhir"
+                ],
+                answer: 1,
+                explanation: "Tepat sekali! Lexical Analysis memakai DFA/Regex, sedangkan Syntax Analysis (Parser) memanfaatkan aturan CFG."
+            },
+            {
+                q: "5. Mengapa validasi struktur dokumen JSON dan HTML membutuhkan aturan Context-Free Grammar?",
+                options: [
+                    "Karena JSON dan HTML hanya terdiri dari angka biner",
+                    "Karena memiliki struktur bersarang (nested tags/objects) dengan kedalaman sembarang",
+                    "Karena JSON tidak memiliki tanda kurung pembuka maupun penutup",
+                    "Karena hanya bisa diproses oleh Mesin Turing"
+                ],
+                answer: 1,
+                explanation: "Benar! Objek JSON di dalam objek lain serta tag HTML pembuka-penutup bersarang memerlukan tata bahasa bebas konteks (CFG) untuk memvalidasi pasangannya."
+            }
+        ];
+
+        let userQuizState = new Array(quizQuestions.length).fill(null);
+
+        function resetQuiz() {
+            userQuizState = new Array(quizQuestions.length).fill(null);
+            document.getElementById('quiz-score').textContent = '0';
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => {
+                const chosen = userQuizState[qIdx];
+                return `
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 text-sm sm:text-base mb-4">${item.q}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${item.options.map((opt, oIdx) => {
+                                let btnStyle = "bg-white hover:bg-emerald-50/60 border-slate-200 text-slate-700";
+                                if (chosen !== null) {
+                                    if (oIdx === item.answer) {
+                                        btnStyle = "bg-emerald-50 border-emerald-600 text-emerald-950 font-bold";
+                                    } else if (oIdx === chosen && chosen !== item.answer) {
+                                        btnStyle = "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                                    } else {
+                                        btnStyle = "bg-white border-slate-200 text-slate-400 opacity-75";
+                                    }
+                                }
+                                return `
+                                    <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left p-3.5 rounded-xl border text-xs sm:text-sm transition ${btnStyle}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${chosen !== null ? `
+                            <div class="mt-3 pt-3 border-t border-slate-200 text-xs font-medium ${chosen === item.answer ? 'text-emerald-800' : 'text-orange-700'}">
+                                ${item.explanation}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            userQuizState[qIdx] = oIdx;
+            const score = userQuizState.reduce((acc, val, idx) => acc + (val === quizQuestions[idx].answer ? 1 : 0), 0);
+            document.getElementById('quiz-score').textContent = score;
+            renderQuiz();
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
